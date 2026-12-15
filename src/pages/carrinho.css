@@ -1,15 +1,21 @@
 .car{padding-top:var(--sp-6);padding-bottom:var(--sp-7);display:flex;flex-direction:column;gap:var(--sp-5)}
-.car h1{margin:0}
+.car{width:100%}
+.car h1{margin:0;font-size:clamp(40px,6vw,72px)}
+.car-topo{display:flex;align-items:end;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
 .car-grade{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:var(--sp-6);align-items:start}
-.car-tabela{width:100%;border-collapse:collapse}
-.car-tabela th,.car-tabela td{padding:var(--sp-4) var(--sp-3);text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
-.car-tabela thead th{color:var(--mu);font:500 13px var(--fb)}
-.car-produto{display:flex;flex-direction:column;gap:var(--sp-1);font:600 16px var(--fd)}
-.car-aviso{color:var(--warn);font:400 14px var(--fb)}
-.car-valor{font-family:var(--fm)}
+/* .card arredonda a borda, e isso só funciona com as células separadas */
+.car-tabela{border-collapse:separate;border-spacing:0;padding:8px 12px}
+.car-tabela tbody th{padding:20px 16px;border-bottom:1px solid var(--line);letter-spacing:normal;text-transform:none;white-space:normal;color:var(--tx)}
+.car-tabela tbody tr:last-child>*{border-bottom:0}
+.car-tabela th:nth-child(4),.car-subtotal,.car-remover{text-align:right}
+.car-remover .iconbtn{border:0}
+.car-remover .iconbtn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.car-aviso{display:block;margin-top:2px;color:var(--warn);font:400 13px var(--fb)}
 .car-resumo{display:flex;flex-direction:column;gap:var(--sp-4);padding:var(--sp-5);border:1px solid var(--line2);border-radius:var(--r-lg);background:var(--s1)}
 .car-resumo h2{margin:0}
-.car-cupom{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin:0}
+.car-cupom{display:flex;align-items:center;justify-content:space-between;gap:0 var(--sp-3);flex-wrap:wrap}
+.car-cupom p{margin:0}
+.car-cupom .btn{margin-left:-8px}
 .car-cupom-form{display:flex;flex-direction:column;gap:var(--sp-2)}
 .car-cupom-linha{display:flex;gap:var(--sp-3)}
 .car-cupom-linha input{flex:1;min-height:var(--alvo);padding:0 var(--sp-3);background:var(--bg);color:var(--tx);border:1px solid var(--line2);border-radius:var(--r-md)}
@@ -19,12 +25,27 @@
 .car-totais div{display:flex;justify-content:space-between;gap:var(--sp-4)}
 .car-totais dt{color:var(--mu)}
 .car-totais dd{margin:0;font-family:var(--fm)}
+.car-desconto dd{color:var(--ok)}
+.car-totais .car-frete{color:var(--mu);font-family:var(--fb)}
+.car-nota{margin:0;font-size:13px;text-align:center}
 .car-total dt,.car-total dd{color:var(--tx);font:600 20px var(--fd)}
 .car-vazio{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-4);padding:var(--sp-5) 0}
 .car-vazio p{margin:0;color:var(--mu)}
+.car-sem-itens{align-items:center;text-align:center;padding:56px 24px}
+.car-vazio .h3{color:var(--tx)}
 .car-erro{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-3) var(--sp-4);border:1px solid var(--bad);border-radius:var(--r-md)}
 .car-erro p{margin:0}
 .car-skeleton{height:220px;border-radius:var(--r-lg);background:var(--s1);animation:car-pulso 1.2s ease-in-out infinite}
 @keyframes car-pulso{50%{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.car-skeleton{animation:none}}
-@media (max-width:860px){.car-grade{grid-template-columns:1fr}.car-tabela thead{display:none}.car-tabela,.car-tabela tbody,.car-tabela tr,.car-tabela td,.car-tabela th{display:block}.car-tabela tr{padding:var(--sp-3) 0;border-bottom:1px solid var(--line)}.car-tabela th,.car-tabela td{border:0;padding:var(--sp-2) 0}}
+/* No celular cada linha vira um bloco: nome e remover em cima, preço, quantidade e subtotal embaixo. */
+@media (max-width:860px){
+.car-grade{grid-template-columns:minmax(0,1fr)}
+.car-tabela{padding:0 20px}
+.car-tabela thead{display:none}
+.car-tabela,.car-tabela tbody{display:block}
+.car-tabela tbody tr{display:grid;grid-template:"nome remover" auto "preco preco" auto "quantidade subtotal" auto/1fr auto;align-items:center;gap:var(--sp-2) var(--sp-4);padding:var(--sp-4) 0;border-bottom:1px solid var(--line)}
+.car-tabela tbody tr:last-child{border-bottom:0}
+.car-tabela tbody tr>*{padding:0;border:0}
+.car-produto{grid-area:nome}.car-remover{grid-area:remover}.car-unitario{grid-area:preco;color:var(--mu)}.car-quantidade{grid-area:quantidade}.car-subtotal{grid-area:subtotal}
+}

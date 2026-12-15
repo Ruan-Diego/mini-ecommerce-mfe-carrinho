@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Button, QuantityStepper } from '@ruan-diego/mini-design-system';
+import { Button, ProductObject, QuantityStepper } from '@ruan-diego/mini-design-system';
 import type { PropsRemoto } from '@ruan-diego/mini-event-contracts';
 import { formatarPreco } from '../formato';
 import { useCarrinho } from '../useCarrinho';
@@ -19,6 +19,7 @@ export function Carrinho({ eventBus, getToken }: Props) {
   const [codigo, setCodigo] = useState('');
   const [motivoDoCupom, setMotivoDoCupom] = useState<string | null>(null);
   const carrinho = estado.carrinho;
+  const irParaLoja = () => eventBus.emit('navegar', { rota: '/produtos' });
 
   async function aplicarCupom(e: FormEvent) {
     e.preventDefault();
@@ -33,7 +34,14 @@ export function Carrinho({ eventBus, getToken }: Props) {
 
   return (
     <section className="wrap car" aria-busy={estado.ocupado || estado.situacao === 'carregando'}>
-      <h1 className="h2">Carrinho</h1>
+      <header className="car-topo">
+        <h1 className="h2">Carrinho</h1>
+        {carrinho && carrinho.itens.length > 0 && (
+          <Button variante="ghost" onClick={irParaLoja}>
+            <span aria-hidden="true">←</span> Continuar comprando
+          </Button>
+        )}
+      </header>
 
       {estado.erroDeAcao && (
         <div className="car-erro" role="alert">
@@ -52,15 +60,17 @@ export function Carrinho({ eventBus, getToken }: Props) {
       )}
 
       {estado.situacao === 'pronto' && carrinho && carrinho.itens.length === 0 && (
-        <div className="car-vazio">
-          <p>Seu carrinho está vazio.</p>
-          <Button variante="primario" onClick={() => eventBus.emit('navegar', { rota: '/produtos' })}>Continuar comprando</Button>
+        <div className="car-vazio card dots car-sem-itens">
+          <ProductObject material="ink" forma="anel" style={{ width: 96 }} />
+          <p className="h3">Seu carrinho está vazio.</p>
+          <p>Os objetos que você adicionar aparecem aqui.</p>
+          <Button variante="primario" onClick={irParaLoja}>Continuar comprando</Button>
         </div>
       )}
 
       {estado.situacao === 'pronto' && carrinho && carrinho.itens.length > 0 && (
         <div className="car-grade">
-          <table className="car-tabela">
+          <table className="tbl card car-tabela">
             <caption className="sr">Itens do carrinho</caption>
             <thead>
               <tr>
@@ -75,15 +85,15 @@ export function Carrinho({ eventBus, getToken }: Props) {
               {carrinho.itens.map((item) => (
                 <tr key={item.produtoId}>
                   <th scope="row" className="car-produto">
-                    {item.nome}
+                    <span className="h4">{item.nome}</span>
                     {item.precoAlterado && item.precoAnterior !== null && (
                       <span className="car-aviso">
                         O preço mudou: era {formatarPreco(item.precoAnterior)}, agora {formatarPreco(item.precoUnitario)}.
                       </span>
                     )}
                   </th>
-                  <td>{formatarPreco(item.precoUnitario)}</td>
-                  <td>
+                  <td className="price car-unitario">{formatarPreco(item.precoUnitario)}</td>
+                  <td className="car-quantidade">
                     <QuantityStepper
                       valor={item.quantidade}
                       aoMudar={(nova) => void acoes.alterar(item.produtoId, nova)}
@@ -92,11 +102,13 @@ export function Carrinho({ eventBus, getToken }: Props) {
                       rotulo={`Quantidade de ${item.nome}`}
                     />
                   </td>
-                  <td className="car-valor">{formatarPreco(item.subtotal)}</td>
-                  <td>
-                    <Button variante="ghost" pequeno aria-label={`Remover ${item.nome} do carrinho`} onClick={() => void acoes.remover(item.produtoId)}>
-                      Remover
-                    </Button>
+                  <td className="price car-subtotal">{formatarPreco(item.subtotal)}</td>
+                  <td className="car-remover">
+                    <button type="button" className="iconbtn" aria-label={`Remover ${item.nome} do carrinho`} onClick={() => void acoes.remover(item.produtoId)}>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6 6 18" />
+                      </svg>
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -107,10 +119,12 @@ export function Carrinho({ eventBus, getToken }: Props) {
             <h2 className="h3">Resumo</h2>
 
             {carrinho.cupom ? (
-              <p className="car-cupom">
-                Cupom <strong>{carrinho.cupom.codigo}</strong> aplicado
+              <div className="car-cupom">
+                <p>
+                  Cupom <strong>{carrinho.cupom.codigo}</strong> aplicado
+                </p>
                 <Button variante="ghost" pequeno onClick={() => void acoes.removerCupom()}>Remover cupom</Button>
-              </p>
+              </div>
             ) : (
               <form className="car-cupom-form" onSubmit={aplicarCupom} noValidate>
                 <label htmlFor="cupom">Cupom de desconto</label>
@@ -135,11 +149,15 @@ export function Carrinho({ eventBus, getToken }: Props) {
                 <dd>{formatarPreco(carrinho.subtotal)}</dd>
               </div>
               {carrinho.desconto > 0 && (
-                <div>
+                <div className="car-desconto">
                   <dt>Desconto</dt>
                   <dd>−{formatarPreco(carrinho.desconto)}</dd>
                 </div>
               )}
+              <div>
+                <dt>Frete</dt>
+                <dd className="car-frete">calculado no checkout</dd>
+              </div>
               <div className="car-total">
                 <dt>Total</dt>
                 <dd>{formatarPreco(carrinho.total)}</dd>
@@ -148,6 +166,7 @@ export function Carrinho({ eventBus, getToken }: Props) {
             <Button variante="primario" bloco onClick={() => eventBus.emit('navegar', { rota: '/checkout/endereco' })}>
               Finalizar compra
             </Button>
+            <p className="muted car-nota">Você entra na sua conta antes do pagamento.</p>
           </aside>
         </div>
       )}
