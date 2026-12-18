@@ -23,8 +23,5 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test-setup.ts'],
-    // O design-system 0.2.0 tem imports sem ".js" no dist, que o Node ESM não resolve.
-    // Processar os pacotes @ruan-diego pelo Vite contorna isso; pode sair quando o MFE usar o 0.2.1.
-    server: { deps: { inline: [/@ruan-diego\//] } },
   },
 });
