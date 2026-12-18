@@ -13,7 +13,7 @@
     "pact:copiar": "node scripts/pact-copiar.mjs"
   },
   "dependencies": {
-    "@ruan-diego/mini-design-system": "0.2.0",
+    "@ruan-diego/mini-design-system": "0.2.1",
     "@ruan-diego/mini-event-contracts": "0.2.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
