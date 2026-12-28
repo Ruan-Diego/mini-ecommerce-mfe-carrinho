@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@ruan-diego/mini-design-system':
-        specifier: 0.2.1
-        version: 0.2.1(react@19.3.1)
+        specifier: 0.3.0
+        version: 0.3.0(react@19.3.1)
       '@ruan-diego/mini-event-contracts':
         specifier: 0.2.0
         version: 0.2.0
@@ -468,8 +468,8 @@ packages:
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
 
-  '@ruan-diego/mini-design-system@0.2.1':
-    resolution: {integrity: sha512-W3gigJYEVMFXAoFXFeZnPYkMDJJW5bcwrwQEKNxsHCqISdc0C1tYaliQhVQold6JdCMLkI/vpaHavgU8SSxdtw==, tarball: https://npm.pkg.github.com/download/@ruan-diego/mini-design-system/0.2.1/ae328bf00a8117e7247c6ef8ce51d0c197525d6a}
+  '@ruan-diego/mini-design-system@0.3.0':
+    resolution: {integrity: sha512-/2drpqKGdS0c5vHlaeFbYF22U2VceZ5qVngv0pl6nWIz6HZlOJiUM1N3E5Aze562a6KBXbv6uT7X92pUeaY/Ww==, tarball: https://npm.pkg.github.com/download/@ruan-diego/mini-design-system/0.3.0/be3e6266b732eb67f0d1cbac059487d36a571d23}
     peerDependencies:
       react: ^19.0.0
 
@@ -2662,7 +2662,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.1': {}
 
-  '@ruan-diego/mini-design-system@0.2.1(react@19.3.1)':
+  '@ruan-diego/mini-design-system@0.3.0(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
