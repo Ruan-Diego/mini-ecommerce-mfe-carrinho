@@ -50,7 +50,12 @@ export function MiniCarrinho({ eventBus, getToken }: Props) {
           </div>
         )}
 
-        {estado.situacao === 'carregando' && <div className="mini-skeleton" aria-label="Carregando carrinho" />}
+        {estado.situacao === 'carregando' && (
+          <div className="mini-skeleton" role="status" aria-label="Carregando carrinho">
+            <div />
+            <div />
+          </div>
+        )}
 
         {estado.situacao === 'erro' && (
           <div className="mini-vazio" role="alert">
@@ -116,8 +121,8 @@ export function MiniCarrinho({ eventBus, getToken }: Props) {
               <dd>{formatarPreco(carrinho.total)}</dd>
             </div>
           </dl>
-          <Button variante="secundario" bloco onClick={() => ir('/carrinho')}>Ver carrinho</Button>
           <Button variante="primario" bloco onClick={() => ir('/checkout/endereco')}>Finalizar compra</Button>
+          <Button variante="secundario" bloco onClick={() => ir('/carrinho')}>Ver carrinho</Button>
         </div>
       )}
     </Drawer>
