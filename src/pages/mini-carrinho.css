@@ -11,7 +11,9 @@
 .mini-vazio p{margin:0;color:var(--mu)}
 .mini-erro{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);margin-bottom:var(--sp-4);padding:var(--sp-3) var(--sp-4);border:1px solid var(--bad);border-radius:var(--r-md)}
 .mini-erro p{margin:0}
-.mini-skeleton{height:160px;border-radius:var(--r-lg);background:var(--s1);animation:mini-pulso 1.2s ease-in-out infinite}
+/* Dois itens, com a altura de um item pronto. */
+.mini-skeleton{display:flex;flex-direction:column;gap:var(--sp-5);animation:mini-pulso 1.2s ease-in-out infinite}
+.mini-skeleton>*{height:108px;border-radius:var(--r-md);background:var(--s1)}
 @keyframes mini-pulso{50%{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.mini-skeleton{animation:none}}
 .mini-rodape{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4) var(--sp-5) var(--sp-5);border-top:1px solid var(--line);background:var(--s1)}

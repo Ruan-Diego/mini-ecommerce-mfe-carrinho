@@ -48,13 +48,13 @@ describe('Carrinho: tabela', () => {
     expect(await screen.findByText(/O preço mudou: era R\$ 100,00, agora R\$ 120,00/)).toBeInTheDocument();
   });
 
-  it('carrinho vazio mostra o estado vazio e "Continuar comprando" leva ao catálogo', async () => {
+  it('carrinho vazio mostra o estado vazio e "Ver produtos" leva ao catálogo', async () => {
     backend();
     const { navegacoes } = montar();
 
     expect(await screen.findByText('Seu carrinho está vazio.')).toBeInTheDocument();
     expect(screen.queryByRole('table')).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Continuar comprando' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Ver produtos' }));
 
     expect(navegacoes).toEqual(['/produtos']);
   });

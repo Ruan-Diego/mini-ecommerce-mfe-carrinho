@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Button, ProductObject, QuantityStepper } from '@ruan-diego/mini-design-system';
+import { Button, QuantityStepper } from '@ruan-diego/mini-design-system';
 import type { PropsRemoto } from '@ruan-diego/mini-event-contracts';
 import { formatarPreco } from '../formato';
 import { useCarrinho } from '../useCarrinho';
@@ -50,7 +50,12 @@ export function Carrinho({ eventBus, getToken }: Props) {
         </div>
       )}
 
-      {estado.situacao === 'carregando' && <div className="car-skeleton" aria-label="Carregando carrinho" />}
+      {estado.situacao === 'carregando' && (
+        <div className="car-grade car-skeleton" role="status" aria-label="Carregando carrinho">
+          <div className="car-skeleton-itens" />
+          <div className="car-skeleton-resumo" />
+        </div>
+      )}
 
       {estado.situacao === 'erro' && (
         <div className="car-vazio" role="alert">
@@ -60,11 +65,9 @@ export function Carrinho({ eventBus, getToken }: Props) {
       )}
 
       {estado.situacao === 'pronto' && carrinho && carrinho.itens.length === 0 && (
-        <div className="car-vazio card dots car-sem-itens">
-          <ProductObject material="ink" forma="anel" style={{ width: 96 }} />
+        <div className="car-vazio card car-sem-itens">
           <p className="h3">Seu carrinho está vazio.</p>
-          <p>Os objetos que você adicionar aparecem aqui.</p>
-          <Button variante="primario" onClick={irParaLoja}>Continuar comprando</Button>
+          <Button variante="primario" onClick={irParaLoja}>Ver produtos</Button>
         </div>
       )}
 
